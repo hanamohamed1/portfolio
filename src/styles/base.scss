@@ -128,23 +128,55 @@ svg {
   }
 }
 
-// Reveal animations disabled for stability (content always visible).
-.reveal,
-.reveal--left,
-.reveal--right,
-.reveal--scale,
-.reveal--clip,
-.reveal--blur {
-  opacity: 1;
-  transform: none;
-  clip-path: none;
-  filter: none;
+// Subtle entrance animation. Content stays visible by default; animation is a
+// gentle enhancement only (no JS dependency, ends in visible state).
+@keyframes soft-rise {
+  from {
+    opacity: 0.7;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal {
+  --reveal-delay: 0ms;
+  animation: soft-rise 0.55s var(--ease-out) var(--reveal-delay) both;
+
+  &--left,
+  &--right,
+  &--scale,
+  &--clip,
+  &--blur {
+    // keep variants compatible without hiding content
+    transform: none;
+    clip-path: none;
+    filter: none;
+  }
+
+  &:nth-child(2) {
+    --reveal-delay: 60ms;
+  }
+
+  &:nth-child(3) {
+    --reveal-delay: 120ms;
+  }
+
+  &:nth-child(4) {
+    --reveal-delay: 180ms;
+  }
+
+  &:nth-child(n + 5) {
+    --reveal-delay: 240ms;
+  }
 }
 
 .section {
   @include page-grid;
   position: relative;
-  padding-block: clamp(4rem, 7vw, 6.5rem);
+  padding-block: clamp(3rem, 5vw, 4.5rem);
   border-top: var(--border-soft);
 }
 
@@ -182,10 +214,10 @@ svg {
   &__title {
     max-width: 20ch;
     font-family: var(--font-display);
-    font-size: clamp(3.25rem, 8vw, 7rem);
+    font-size: clamp(2.2rem, 5vw, 4.2rem);
     font-weight: 400;
-    line-height: 0.92;
-    letter-spacing: -0.035em;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
     color: var(--color-ink);
   }
 
