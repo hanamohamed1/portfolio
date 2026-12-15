@@ -1,0 +1,658 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+/* About — terracotta accent */
+.section--about {
+  --accent: var(--color-terracotta);
+  --accent-soft: var(--color-terracotta-soft);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 0.75fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  margin-top: clamp(2.5rem, 6vw, 5rem);
+  align-items: start;
+
+  @include respond-to('lg') {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  @include respond-to('md') {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  &__lead {
+    font-family: var(--font-display);
+    font-size: clamp(2.1rem, 4vw, 3.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--color-ink);
+
+    @include respond-to('lg') {
+      grid-column: 1 / -1;
+      max-width: 22ch;
+    }
+  }
+
+  &__copy {
+    max-width: 40ch;
+    font-size: 0.95rem;
+    color: var(--color-charcoal);
+
+    p + p {
+      margin-top: 1.3rem;
+    }
+  }
+
+  &__note {
+    padding-left: 1.5rem;
+    border-left: var(--border-thin);
+
+    @include respond-to('lg') {
+      grid-column: 2;
+    }
+
+    @include respond-to('md') {
+      grid-column: auto;
+    }
+
+    &-label {
+      @include eyebrow;
+      margin-bottom: 1.5rem;
+    }
+
+    &-text {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3vw, 2.75rem);
+      line-height: 1.15;
+
+      em {
+        color: var(--accent);
+      }
+    }
+
+    &-sign {
+      @include eyebrow;
+      margin-top: 1.25rem;
+    }
+  }
+}
+
+/* Work — blue accent over warm ivory */
+.section--work {
+  --accent: var(--color-blue);
+  --accent-soft: var(--color-blue-soft);
+  background: var(--color-ivory);
+  border-top: none;
+}
+
+.project-list {
+  margin-top: clamp(3rem, 7vw, 6rem);
+  border-top: var(--border-thin);
+}
+
+.project {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: center;
+  padding-block: clamp(4rem, 9vw, 8rem);
+  border-bottom: var(--border-thin);
+
+  @include respond-to('md') {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  &--reverse {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+
+    .project__visual {
+      order: 2;
+    }
+
+    .project__info {
+      order: 1;
+    }
+
+    @include respond-to('md') {
+      grid-template-columns: 1fr;
+
+      .project__visual,
+      .project__info {
+        order: initial;
+      }
+    }
+  }
+
+  &__visual {
+    min-width: 0;
+  }
+
+  &__info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  &__top {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    margin-bottom: 1.5rem;
+    border-bottom: var(--border-soft);
+  }
+
+  &__number,
+  &__category {
+    @include eyebrow;
+    font-size: 0.6rem;
+  }
+
+  &__number {
+    color: var(--accent);
+  }
+
+  &__name {
+    font-family: var(--font-display);
+    font-size: clamp(2.75rem, 5.5vw, 5rem);
+    font-weight: 400;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    color: var(--color-ink);
+    margin-bottom: 1.5rem;
+  }
+
+  &__description {
+    max-width: 46ch;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--color-charcoal);
+    margin-bottom: 1.75rem;
+  }
+
+  &__tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+
+    li {
+      @include eyebrow;
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
+      color: var(--color-ink);
+      padding: 0.5rem 0.85rem;
+      border: 1px solid var(--color-ink);
+      border-radius: var(--radius-pill);
+      background: var(--color-paper);
+      transition: background var(--duration-fast) var(--ease-out),
+        border-color var(--duration-fast) var(--ease-out);
+
+      &:hover {
+        background: var(--accent-soft);
+        border-color: var(--accent);
+      }
+    }
+  }
+
+  &__availability {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    padding-block: 0.85rem;
+    margin-bottom: 1.5rem;
+    border-top: 2px solid var(--accent);
+    border-bottom: var(--border-soft);
+  }
+
+  &__availability-label {
+    @include eyebrow;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.55rem;
+  }
+
+  &__availability-value {
+    @include eyebrow;
+    font-size: 0.55rem;
+    color: var(--color-ink);
+  }
+}
+
+/* Skills — blue accent over a faint blue-grey wash */
+.section--skills {
+  --accent: var(--color-blue);
+  --accent-soft: var(--color-blue-soft);
+  background: #edf0f1;
+  border-top: none;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 4vw, 4rem);
+  margin-top: clamp(2.5rem, 6vw, 5rem);
+
+  @include respond-to('md') {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+.skill-group {
+  padding-top: 1.25rem;
+  border-top: var(--border-thin);
+
+  @include respond-to('md') {
+    padding-block: 1.75rem;
+
+    & + & {
+      border-top: var(--border-thin);
+    }
+  }
+
+  &__head {
+    display: flex;
+    align-items: baseline;
+    gap: 0.9rem;
+    margin-bottom: 0.5rem;
+
+    h3 {
+      font-family: var(--font-display);
+      font-size: clamp(2.25rem, 3.5vw, 3.25rem);
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: -0.035em;
+      color: var(--color-ink);
+    }
+  }
+
+  &__number {
+    @include eyebrow;
+    font-size: 0.58rem;
+    color: var(--accent);
+  }
+
+  &__note {
+    @include eyebrow;
+    font-size: 0.58rem;
+    margin-bottom: 2rem;
+  }
+
+  &__list {
+    display: grid;
+    gap: 0.8rem;
+
+    li {
+      display: flex;
+      align-items: baseline;
+      gap: 0.8rem;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--color-ink);
+      padding-block: 0.35rem;
+      border-bottom: var(--border-soft);
+      transition: padding-left var(--duration-fast) var(--ease-out),
+        color var(--duration-fast) var(--ease-out);
+
+      &:hover {
+        padding-left: 0.5rem;
+        color: var(--accent);
+      }
+    }
+  }
+
+  &__tick {
+    flex: none;
+    width: 7px;
+    height: 7px;
+    background: var(--accent);
+    transform: rotate(45deg);
+  }
+}
+
+/* Experience — terracotta accent back on paper */
+.section--experience {
+  --accent: var(--color-terracotta);
+  --accent-soft: var(--color-terracotta-soft);
+  background: var(--color-paper);
+}
+
+.timeline {
+  margin-top: clamp(2.5rem, 6vw, 5rem);
+  border-top: var(--border-thin);
+
+  &__entry {
+    position: relative;
+    display: grid;
+    grid-template-columns: 4rem minmax(0, 8rem) minmax(0, 1fr) auto;
+    gap: clamp(1rem, 3vw, 2.5rem);
+    align-items: start;
+    padding-block: clamp(2rem, 4vw, 3.25rem);
+    border-bottom: var(--border-thin);
+
+    @include respond-to('md') {
+      grid-template-columns: 3rem minmax(0, 1fr);
+      gap: 1rem;
+    }
+  }
+
+  &__index {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.7rem;
+  }
+
+  &__number {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    line-height: 1;
+    color: var(--accent);
+  }
+
+  &__dot {
+    width: 9px;
+    height: 9px;
+    border: 1px solid var(--accent);
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  &__period {
+    @include eyebrow;
+    font-size: 0.6rem;
+    padding-top: 0.1rem;
+
+    @include respond-to('md') {
+      display: none;
+    }
+  }
+
+  &__role {
+    @include eyebrow;
+    font-size: 0.6rem;
+    margin-bottom: 0.8rem;
+    color: var(--accent);
+  }
+
+  &__title {
+    font-family: var(--font-display);
+    font-size: clamp(2.25rem, 3.8vw, 3.5rem);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.035em;
+    color: var(--color-ink);
+    margin-bottom: 1rem;
+  }
+
+  &__body {
+    max-width: 58ch;
+    font-size: 1rem;
+    color: var(--color-charcoal);
+  }
+
+  &__tag {
+    @include eyebrow;
+    font-size: 0.55rem;
+    padding: 0.35rem 0.65rem;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    border-radius: var(--radius-pill);
+
+    @include respond-to('md') {
+      display: none;
+    }
+  }
+}
+
+/* Learning — olive accent over a faint olive wash */
+.section--learning {
+  --accent: var(--color-olive);
+  --accent-soft: var(--color-olive-soft);
+  background: #eef0e9;
+  border-top: none;
+}
+
+.learning-list {
+  margin-top: clamp(2rem, 5vw, 4rem);
+  border-top: var(--border-thin);
+}
+
+.learning-list__item {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr) auto;
+  gap: 1rem;
+  align-items: baseline;
+  padding-block: 1.1rem;
+  border-bottom: var(--border-soft);
+  transition: opacity var(--duration-slow) var(--ease-out) var(--reveal-delay, 0ms),
+    transform var(--duration-slow) var(--ease-out) var(--reveal-delay, 0ms),
+    clip-path var(--duration-slow) var(--ease-out) var(--reveal-delay, 0ms),
+    filter var(--duration-slow) var(--ease-out) var(--reveal-delay, 0ms),
+    background var(--duration-fast) var(--ease-out),
+    padding-inline var(--duration-fast) var(--ease-out);
+
+  &:hover {
+    background: var(--accent-soft);
+    padding-inline: 0.75rem;
+  }
+
+  @include respond-to('sm') {
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    gap: 0.5rem 1rem;
+  }
+
+  &__number {
+    @include eyebrow;
+    font-size: 0.58rem;
+    color: var(--accent);
+  }
+
+  &__title {
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--color-ink);
+  }
+
+  &__date {
+    @include eyebrow;
+    font-size: 0.58rem;
+
+    @include respond-to('sm') {
+      grid-column: 2;
+    }
+  }
+}
+
+/* Contact — dark close with a warm terracotta glow */
+.section--contact {
+  --accent: var(--color-terracotta-light);
+  --accent-soft: rgba(230, 165, 143, 0.12);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  border-top: none;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -35%;
+    right: -15%;
+    width: min(80vw, 60rem);
+    aspect-ratio: 1;
+    background: radial-gradient(
+      circle,
+      rgba(230, 165, 143, 0.14) 0%,
+      transparent 66%
+    );
+    pointer-events: none;
+  }
+
+  > * {
+    position: relative;
+  }
+
+  &__eyebrow {
+    color: var(--accent);
+  }
+
+  &__title {
+    margin-top: clamp(2rem, 5vw, 3.5rem);
+    font-family: var(--font-display);
+    font-size: clamp(3.5rem, 11vw, 10rem);
+    font-weight: 400;
+    line-height: 0.9;
+    letter-spacing: -0.045em;
+
+    em {
+      font-style: italic;
+      color: var(--accent);
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+    gap: 2rem;
+    align-items: end;
+    margin-block: clamp(2.5rem, 6vw, 5rem);
+    padding-top: 2rem;
+    border-top: 1px solid rgba(245, 243, 239, 0.18);
+
+    @include respond-to('md') {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+  }
+
+  &__intro {
+    max-width: 34ch;
+    font-size: 0.95rem;
+    color: rgba(245, 243, 239, 0.75);
+  }
+
+  &__cta {
+    @include focus-ring(5px);
+    justify-self: end;
+    display: inline-flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1rem 1.4rem;
+    border: 1px solid rgba(245, 243, 239, 0.35);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    transition: opacity var(--duration-slow) var(--ease-out) var(--reveal-delay, 0ms),
+      transform var(--duration-slow) var(--ease-out) var(--reveal-delay, 0ms),
+      clip-path var(--duration-slow) var(--ease-out) var(--reveal-delay, 0ms),
+      filter var(--duration-slow) var(--ease-out) var(--reveal-delay, 0ms),
+      background var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out);
+
+    &:hover {
+      background: var(--color-terracotta-light);
+      border-color: var(--color-terracotta-light);
+      color: var(--color-ink);
+    }
+
+    @include respond-to('md') {
+      justify-self: start;
+    }
+  }
+}
+
+.contact-links {
+  border-top: 1px solid rgba(245, 243, 239, 0.18);
+}
+
+.contact-link {
+  @include focus-ring(4px);
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 8rem) minmax(0, 1fr) 2rem;
+  gap: 1rem;
+  align-items: center;
+  padding-block: 1.5rem;
+  border-bottom: 1px solid rgba(245, 243, 239, 0.18);
+  transition: opacity var(--duration-slow) var(--ease-out) var(--reveal-delay, 0ms),
+    transform var(--duration-slow) var(--ease-out) var(--reveal-delay, 0ms),
+    clip-path var(--duration-slow) var(--ease-out) var(--reveal-delay, 0ms),
+    filter var(--duration-slow) var(--ease-out) var(--reveal-delay, 0ms),
+    padding-inline var(--duration-mid) var(--ease-out),
+    color var(--duration-mid) var(--ease-out),
+    background var(--duration-mid) var(--ease-out);
+
+  &:hover {
+    padding-inline: 0.75rem;
+    background: var(--accent-soft);
+    color: var(--accent);
+
+    .contact-link__arrow {
+      transform: translate(3px, -3px);
+    }
+  }
+
+  &__label {
+    @include eyebrow;
+    color: rgba(245, 243, 239, 0.55);
+  }
+
+  &__value {
+    font-size: 1.05rem;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+
+  &__arrow {
+    justify-self: end;
+    transition: transform var(--duration-fast) var(--ease-out);
+  }
+
+  @include respond-to('sm') {
+    grid-template-columns: 1.5rem minmax(0, 1fr) 1.5rem;
+    gap: 0.75rem;
+
+    &__value {
+      grid-column: 2;
+    }
+
+    &__arrow {
+      grid-row: 1;
+      grid-column: 3;
+    }
+  }
+}
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 2.5rem;
+  margin-top: 2rem;
+  border-top: 1px solid rgba(245, 243, 239, 0.18);
+
+  span,
+  a {
+    @include eyebrow;
+    font-size: 0.55rem;
+    color: rgba(245, 243, 239, 0.5);
+  }
+
+  a {
+    @include focus-ring(4px);
+
+    &:hover {
+      color: var(--color-paper);
+    }
+  }
+}
